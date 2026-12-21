@@ -23,7 +23,7 @@
 
 ## 🚀 快速開始
 
-1. 直接以 Chrome、Edge 或 Safari 雙擊開啟專案內的 [`misspelling-battle.html`](./misspelling-battle.html)。
+1. 直接以 Chrome、Edge 或 Safari 雙擊開啟專案內的 [`index.html`](./index.html)。
 2. 於大廳選擇：
    - **對戰陣容**：`2P 同屏並排` / `2P 上下對坐` / `1P 對戰 AI`
    - **改錯方式**：`單擊捉錯蟲`（點中即訂正）或 `捉蟲＋選正字`（4 選 1 正字訂正）
@@ -78,9 +78,8 @@
 
 ```text
 misspelling/
-├── misspelling-battle.html   # 單檔離線網頁遊戲主程式（含 500 題內建題庫）
-├── README.md                 # 專案說明文件
-└── 國中國文/                 # 原始國中國文試題參考資料夾
+├── index.html   # 單檔離線網頁遊戲主程式（含 500 題內建題庫）
+└── README.md                 # 專案說明文件
 ```
 
 ---
