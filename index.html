@@ -432,8 +432,9 @@
 
     /* ==================== 對戰畫面 ==================== */
     #screen-battle {
-      height: 100dvh;
-      max-height: 100dvh;
+      height: calc(100dvh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
+      max-height: calc(100dvh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
+      min-height: 0;
       overflow: hidden;
       padding: 8px 10px 10px;
       gap: 8px;
@@ -456,7 +457,7 @@
     .hud-side {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       min-width: 0;
     }
 
@@ -471,7 +472,11 @@
       font-weight: 800;
       font-size: 0.88rem;
       white-space: nowrap;
-      flex-shrink: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+      min-width: 0;
+      flex-shrink: 1;
     }
 
     .hud-tag.p1 {
@@ -487,9 +492,10 @@
     .hud-score-wrap {
       display: flex;
       align-items: baseline;
-      gap: 8px;
+      gap: 6px;
       min-width: 0;
-      flex-wrap: wrap;
+      flex-shrink: 0;
+      flex-wrap: nowrap;
     }
 
     .hud-side.right .hud-score-wrap {
@@ -501,6 +507,7 @@
       font-weight: 800;
       line-height: 1;
       font-variant-numeric: tabular-nums;
+      white-space: nowrap;
     }
 
     .hud-score.p1 { color: var(--p1); }
@@ -515,6 +522,7 @@
       padding: 2px 8px;
       border-radius: 99px;
       white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .hud-center {
@@ -522,8 +530,9 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      min-width: 98px;
+      min-width: 88px;
       padding: 0 8px;
+      flex-shrink: 0;
     }
 
     .hud-timer {
@@ -551,7 +560,7 @@
       border: 1px solid var(--border);
       border-radius: 99px;
       overflow: hidden;
-      margin-top: 4px;
+      margin-top: 5px;
     }
 
     .hud-timer-fill {
@@ -578,9 +587,10 @@
       display: flex;
       align-items: center;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 6px 8px;
       font-size: 0.9rem;
       font-weight: 700;
+      min-width: 0;
     }
 
     .badge {
@@ -594,6 +604,7 @@
       border: 1.5px solid var(--border-strong);
       background: var(--leaf-bg);
       color: var(--leaf-deep);
+      white-space: nowrap;
     }
 
     .badge-remain {
@@ -610,7 +621,7 @@
 
     .btn-pause {
       min-height: 44px;
-      min-width: 88px;
+      min-width: 82px;
       padding: 6px 14px;
       border-radius: 12px;
       background: var(--sun-bg);
@@ -624,6 +635,7 @@
       gap: 5px;
       box-shadow: 0 2px 0 #d4a438;
       flex-shrink: 0;
+      white-space: nowrap;
     }
 
     .btn-pause:active {
@@ -681,7 +693,8 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      flex-wrap: wrap;
+      gap: 4px 8px;
       padding-bottom: 6px;
       margin-bottom: 6px;
       border-bottom: 2px dashed var(--border);
@@ -694,6 +707,7 @@
       display: flex;
       align-items: center;
       gap: 6px;
+      min-width: 0;
     }
 
     .panel-dot {
@@ -701,6 +715,7 @@
       height: 12px;
       border-radius: 50%;
       display: inline-block;
+      flex-shrink: 0;
     }
 
     .panel-dot.p1 { background: var(--p1); }
@@ -710,6 +725,8 @@
       font-size: 0.82rem;
       color: var(--ink-muted);
       font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
     /* 經典綠格作文方格區（標楷體） */
@@ -718,18 +735,18 @@
       min-height: 0;
       overflow-y: auto;
       display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 6px 2px;
+      flex-direction: column;
+      padding: 8px 6px;
     }
 
     .char-grid {
       display: flex;
       flex-wrap: wrap;
-      align-content: center;
+      align-content: flex-start;
       justify-content: flex-start;
       gap: 6px;
       width: 100%;
+      margin: auto 0;
     }
 
     .char-tile {
@@ -833,14 +850,14 @@
     }
 
     .tile-old {
-      font-size: 0.45em;
+      font-size: 0.42em;
       text-decoration: line-through;
       opacity: 0.72;
       font-family: var(--font-sans);
     }
 
     .tile-new {
-      font-size: 0.96em;
+      font-size: 0.86em;
       font-weight: 700;
     }
 
@@ -903,6 +920,8 @@
       background: var(--paper-card);
       font-size: 0.82rem;
       font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .picker-grid {
@@ -940,10 +959,6 @@
 
     /* 窄欄容器查詢必須在基礎 .opt-btn 之後宣告 */
     @container (max-width: 310px) {
-      .picker-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 6px;
-      }
       .opt-btn {
         min-height: 46px;
         font-size: 1.38rem;
@@ -957,6 +972,39 @@
         min-height: 44px;
         min-width: 14px;
         font-size: 1.1rem;
+      }
+    }
+
+    /* 極窄並排欄（如手機 2P 並排）才切為 2x2 選字格，避免 f2f 面板在 320px 浪費垂直高度 */
+    @container (max-width: 240px) {
+      .panel-title {
+        font-size: 0.84rem;
+        gap: 4px;
+      }
+      .panel-stats {
+        font-size: 0.72rem;
+      }
+      .picker-head {
+        font-size: 0.8rem;
+        gap: 4px;
+        margin-bottom: 6px;
+      }
+      .picker-cancel {
+        min-height: 30px;
+        padding: 2px 8px;
+        font-size: 0.76rem;
+      }
+      .picker-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 6px;
+      }
+      .opt-btn {
+        min-height: 42px;
+        font-size: 1.3rem;
+      }
+      .float-msg {
+        font-size: 0.84rem;
+        padding: 5px 10px;
       }
     }
 
@@ -1028,11 +1076,14 @@
       left: 50%;
       top: 42%;
       transform: translate(-50%, -50%);
-      padding: 7px 15px;
-      border-radius: 99px;
+      padding: 7px 14px;
+      border-radius: 16px;
       font-weight: 800;
-      font-size: 1rem;
-      white-space: nowrap;
+      font-size: 0.98rem;
+      max-width: calc(100% - 14px);
+      white-space: normal;
+      text-align: center;
+      line-height: 1.25;
       box-shadow: var(--shadow-md);
       animation: floatUp 0.95s ease forwards;
     }
@@ -1077,17 +1128,19 @@
     }
 
     .ai-badge {
-      font-size: 0.78rem;
-      padding: 2px 9px;
+      font-size: 0.76rem;
+      padding: 2px 8px;
       border-radius: 99px;
       background: var(--sun-bg);
       border: 1.5px solid #e5b84b;
       color: var(--ink);
       font-weight: 800;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
     /* ==================== 手機（直向與橫向）1P AI 適配：隱藏 AI 面板，空間全留給玩家 ==================== */
-    @media (max-width: 767px) and (orientation: portrait), (max-width: 920px) and (max-height: 500px) {
+    @media (max-width: 767px), (max-width: 920px) and (max-height: 500px) {
       body.mode-1p .arena {
         display: flex;
         flex-direction: column;
@@ -1122,7 +1175,9 @@
       color: var(--leaf-deep);
       display: flex;
       align-items: center;
-      gap: 8px;
+      flex-wrap: wrap;
+      gap: 4px 8px;
+      min-width: 0;
     }
 
     body.f2f-mode .prompt-bar {
@@ -1156,7 +1211,78 @@
       min-height: 0;
     }
 
-    /* 小螢幕緊湊字塊 */
+    /* 中窄螢幕（含手機橫向）緊湊 HUD，防止名稱／分數／連擊擠壓中央時間 */
+    @media (max-width: 720px) {
+      .hud-bar {
+        padding: 6px 10px;
+        gap: 8px;
+      }
+      .hud-side {
+        gap: 6px;
+      }
+      .hud-tag {
+        padding: 4px 9px;
+        font-size: 0.8rem;
+      }
+      .hud-score {
+        font-size: 1.38rem;
+      }
+      .hud-combo {
+        font-size: 0.74rem;
+        padding: 2px 6px;
+      }
+      .hud-center {
+        min-width: 72px;
+        padding: 0 4px;
+      }
+      .hud-timer {
+        font-size: 1.48rem;
+      }
+    }
+
+    /* 手機直向與窄視窗：HUD 兩側改為上下雙行（名稱在上、分數與連擊在下），與中央時間完全分離不重疊 */
+    @media (max-width: 560px) {
+      .hud-bar {
+        padding: 6px 8px;
+        gap: 6px;
+      }
+      .hud-side {
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: center;
+        gap: 3px;
+      }
+      .hud-side.right {
+        flex-direction: column;
+        align-items: flex-end;
+        text-align: right;
+      }
+      .hud-tag {
+        padding: 2px 8px;
+        font-size: 0.76rem;
+        line-height: 1.3;
+      }
+      .hud-score-wrap {
+        align-items: center;
+        gap: 5px;
+      }
+      .hud-score {
+        font-size: clamp(1.2rem, 4.6vw, 1.5rem);
+      }
+      .hud-combo {
+        font-size: 0.7rem;
+        padding: 1px 6px;
+      }
+      .hud-center {
+        min-width: 60px;
+        padding: 0 4px;
+      }
+      .hud-timer {
+        font-size: clamp(1.28rem, 5vw, 1.65rem);
+      }
+    }
+
+    /* 小螢幕緊湊字塊與狀態欄 */
     @media (max-width: 480px) {
       :root {
         --tile-size: 44px;
@@ -1166,19 +1292,28 @@
         padding: 6px 6px 8px;
         gap: 6px;
       }
-      .hud-bar {
-        padding: 6px 8px;
+      .prompt-bar {
+        padding: 5px 8px;
         gap: 6px;
       }
-      .hud-tag {
-        padding: 3px 8px;
-        font-size: 0.78rem;
+      .prompt-meta {
+        gap: 4px 5px;
       }
-      .hud-center {
-        min-width: 72px;
+      .badge {
+        padding: 3px 7px;
+        font-size: 0.75rem;
+      }
+      .btn-pause {
+        min-height: 38px;
+        min-width: auto;
+        padding: 5px 10px;
+        font-size: 0.84rem;
       }
       .player-panel {
         padding: 7px 8px 8px;
+      }
+      .sentence-stage {
+        padding: 6px 4px;
       }
       .char-grid {
         gap: 4px;
@@ -1187,9 +1322,41 @@
         min-height: 46px;
         font-size: 1.35rem;
       }
+      .btn-start {
+        width: 100%;
+        justify-content: center;
+      }
+      .score-card {
+        padding: 10px 8px;
+      }
+      .score-big {
+        font-size: 1.9rem;
+      }
+      .score-sub {
+        font-size: 0.78rem;
+        line-height: 1.45;
+      }
     }
 
-    /* 手機橫向矮視窗（如 844x390） */
+    /* 矮視窗下 2P 上下對坐：選字面板改以浮層置中覆蓋該側面板，避免壓扁題目或裁切選項 */
+    @media (max-height: 600px) {
+      body.f2f-mode .picker-panel {
+        position: absolute;
+        inset: 4px;
+        margin-top: 0;
+        z-index: 12;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: 6px 10px;
+        background: rgba(255, 245, 214, 0.97);
+      }
+      body.f2f-mode .picker-panel.hidden {
+        display: none !important;
+      }
+    }
+
+    /* 手機橫向矮視窗（如 667x375、844x390） */
     @media (max-height: 460px) {
       #screen-battle {
         padding: 4px 8px 6px;
@@ -1201,26 +1368,40 @@
       .prompt-bar {
         padding: 3px 10px;
       }
+      .f2f-divider {
+        padding: 2px 8px;
+      }
       .btn-pause {
-        min-height: 36px;
+        min-height: 34px;
+        min-width: auto;
         padding: 4px 10px;
+        font-size: 0.84rem;
       }
       .panel-header {
-        padding-bottom: 4px;
-        margin-bottom: 4px;
+        padding-bottom: 3px;
+        margin-bottom: 3px;
+      }
+      .panel-title {
+        font-size: 0.86rem;
+      }
+      .panel-stats {
+        font-size: 0.76rem;
+      }
+      .sentence-stage {
+        padding: 4px 4px;
       }
       .char-tile {
-        min-width: 44px;
-        min-height: 44px;
-        font-size: 1.24rem;
+        min-width: 40px;
+        min-height: 40px;
+        font-size: 1.2rem;
       }
       .punct-tile {
-        min-height: 44px;
-        font-size: 1.05rem;
+        min-height: 40px;
+        font-size: 1.02rem;
       }
       .opt-btn {
-        min-height: 44px;
-        font-size: 1.3rem;
+        min-height: 42px;
+        font-size: 1.28rem;
       }
       .picker-panel {
         padding: 5px 8px 6px;
@@ -1230,78 +1411,100 @@
         margin-bottom: 4px;
         font-size: 0.82rem;
       }
+      .cooldown-overlay {
+        padding: 6px 10px;
+        gap: 3px;
+      }
       .cd-svg {
-        width: 36px;
-        height: 36px;
+        width: 28px;
+        height: 28px;
+      }
+      .cooldown-title {
+        font-size: 0.84rem;
+      }
+      .cooldown-sec {
+        font-size: 1.38rem;
+      }
+      .cooldown-bar {
+        height: 6px;
+      }
+      .modal-card {
+        padding: 12px 14px;
+        gap: 8px;
+      }
+      .modal-btn {
+        min-height: 38px;
+        padding: 6px 10px;
+        font-size: 0.88rem;
       }
     }
 
     /* ==================== 大型教學觸控螢幕（board-mode） ==================== */
     body.board-mode {
-      --tile-size: 74px;
-      --tile-font: 2.35rem;
+      --tile-size: clamp(48px, 5vw, 74px);
+      --tile-font: clamp(1.45rem, 2.2vw, 2.35rem);
     }
 
     body.board-mode #screen-battle {
-      padding: 12px 18px 16px;
-      gap: 12px;
+      padding: clamp(6px, 1vw, 12px) clamp(8px, 1.4vw, 18px) clamp(8px, 1.2vw, 16px);
+      gap: clamp(6px, 1vw, 12px);
     }
 
     body.board-mode .hud-bar {
-      padding: 12px 22px;
+      padding: clamp(6px, 1vw, 12px) clamp(10px, 1.6vw, 22px);
     }
 
     body.board-mode .hud-tag {
-      font-size: 1.2rem;
-      padding: 6px 15px;
+      font-size: clamp(0.8rem, 1.1vw, 1.2rem);
+      padding: clamp(3px, 0.5vw, 6px) clamp(8px, 1.1vw, 15px);
     }
 
     body.board-mode .hud-score {
-      font-size: 2.6rem;
+      font-size: clamp(1.3rem, 2.4vw, 2.6rem);
     }
 
     body.board-mode .hud-timer {
-      font-size: 2.8rem;
+      font-size: clamp(1.4rem, 2.6vw, 2.8rem);
     }
 
     body.board-mode .prompt-bar {
-      padding: 10px 18px;
+      padding: clamp(5px, 0.8vw, 10px) clamp(8px, 1.4vw, 18px);
     }
 
     body.board-mode .prompt-meta {
-      font-size: 1.15rem;
+      font-size: clamp(0.84rem, 1.1vw, 1.15rem);
     }
 
     body.board-mode .badge {
-      font-size: 1.05rem;
-      padding: 5px 14px;
+      font-size: clamp(0.76rem, 1vw, 1.05rem);
+      padding: clamp(3px, 0.4vw, 5px) clamp(8px, 1vw, 14px);
     }
 
     body.board-mode .btn-pause {
-      min-height: 54px;
-      font-size: 1.15rem;
-      padding: 8px 20px;
+      min-height: clamp(38px, 5vh, 54px);
+      font-size: clamp(0.86rem, 1.1vw, 1.15rem);
+      padding: clamp(5px, 0.6vw, 8px) clamp(10px, 1.5vw, 20px);
     }
 
     body.board-mode .player-panel {
-      padding: 14px 18px 16px;
+      padding: clamp(8px, 1.2vw, 14px) clamp(10px, 1.4vw, 18px) clamp(10px, 1.2vw, 16px);
     }
 
     body.board-mode .panel-title {
-      font-size: 1.25rem;
+      font-size: clamp(0.9rem, 1.2vw, 1.25rem);
     }
 
     body.board-mode .char-grid {
-      gap: 10px;
+      gap: clamp(5px, 0.8vw, 10px);
     }
 
     body.board-mode .opt-btn {
-      min-height: 92px;
-      font-size: 2.45rem;
+      min-height: clamp(48px, 9vh, 92px);
+      font-size: clamp(1.4rem, 2.3vw, 2.45rem);
     }
 
     body.board-mode .picker-head {
-      font-size: 1.2rem;
+      font-size: clamp(0.86rem, 1.15vw, 1.2rem);
     }
 
     /* ==================== 結算與錯字總複習畫面 ==================== */
@@ -1557,6 +1760,8 @@
       background: var(--paper-grid);
       font-size: 0.94rem;
       flex: 1 1 180px;
+      min-width: 0;
+      max-width: 100%;
     }
 
     .bank-form {
@@ -1604,7 +1809,9 @@
     }
 
     .bank-row-main {
-      flex: 1 1 320px;
+      flex: 1 1 240px;
+      min-width: 0;
+      overflow-wrap: anywhere;
       display: flex;
       flex-direction: column;
       gap: 4px;
@@ -1624,6 +1831,8 @@
       background: var(--paper-card);
       font-size: 0.84rem;
       font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .mini-btn.del {
@@ -1692,6 +1901,7 @@
           <button id="btn-lobby-hc" class="tool-btn" type="button">🌗 高對比</button>
           <button id="btn-lobby-bgm" class="tool-btn active-toggle" type="button">🎵 音樂開</button>
           <button id="btn-lobby-sound" class="tool-btn active-toggle" type="button">🔊 音效開</button>
+          <button id="btn-lobby-fs" class="tool-btn" type="button">⛶ 全螢幕</button>
         </div>
       </header>
 
@@ -2742,10 +2952,12 @@
       document.body.classList.toggle('f2f-mode', settings.f2fMode && settings.roster !== '1p');
       document.body.classList.toggle('mode-1p', settings.roster === '1p');
 
+      const isFs = Boolean(document.fullscreenElement || document.webkitFullscreenElement);
       const lbBoard = document.getElementById('btn-lobby-board');
       const lbHc = document.getElementById('btn-lobby-hc');
       const lbBgm = document.getElementById('btn-lobby-bgm');
       const lbSound = document.getElementById('btn-lobby-sound');
+      const lbFs = document.getElementById('btn-lobby-fs');
       if (lbBoard) lbBoard.classList.toggle('active-toggle', settings.boardMode);
       if (lbHc) lbHc.classList.toggle('active-toggle', settings.highContrast);
       if (lbBgm) {
@@ -2756,6 +2968,10 @@
         lbSound.classList.toggle('active-toggle', Sound.enabled);
         lbSound.textContent = Sound.enabled ? '🔊 音效開' : '🔇 音效關';
       }
+      if (lbFs) {
+        lbFs.classList.toggle('active-toggle', isFs);
+        lbFs.textContent = isFs ? '⛶ 退出全螢幕' : '⛶ 全螢幕';
+      }
 
       const pBoard = document.getElementById('btn-toggle-board');
       const pHc = document.getElementById('btn-toggle-hc');
@@ -2763,6 +2979,7 @@
       const pBgm = document.getElementById('btn-toggle-bgm');
       const pSound = document.getElementById('btn-toggle-sound');
       const pF2f = document.getElementById('btn-toggle-f2f');
+      const pFs = document.getElementById('btn-toggle-fs');
       if (pBoard) {
         pBoard.textContent = `🖥️ 大屏模式：${settings.boardMode ? '開' : '關'}`;
         pBoard.classList.toggle('active-opt', settings.boardMode);
@@ -2787,6 +3004,10 @@
         pF2f.disabled = settings.roster === '1p';
         pF2f.textContent = `🔄 上下對坐：${(settings.f2fMode && settings.roster !== '1p') ? '開' : '關'}`;
         pF2f.classList.toggle('active-opt', settings.f2fMode && settings.roster !== '1p');
+      }
+      if (pFs) {
+        pFs.textContent = isFs ? '⛶ 退出全螢幕' : '⛶ 全螢幕切換';
+        pFs.classList.toggle('active-opt', isFs);
       }
     }
 
@@ -2864,15 +3085,20 @@
       refillQueue();
 
       const isAI = settings.roster === '1p';
-      const p1Name = isAI ? '藍網玩家 1P（你的作答區）' : '藍網隊 1P';
       const aiLabelMap = { easy: '🐞 瞌睡瓢蟲', normal: '🦋 悠哉蝴蝶', hard: '🪰 機靈蜻蜓' };
-      const p2Name = isAI ? `${aiLabelMap[settings.aiLevel] || '🦋 悠哉蝴蝶'}（唯讀）` : '紅網隊 2P';
+      const aiShortName = aiLabelMap[settings.aiLevel] || '🦋 悠哉蝴蝶';
+      const hudP1Name = isAI ? '藍網 1P' : '藍網隊 1P';
+      const hudP2Name = isAI ? aiShortName : '紅網隊 2P';
+      const panelP1Name = isAI ? '藍網玩家 1P' : '藍網隊 1P';
+      const panelP2Name = isAI ? aiShortName : '紅網隊 2P';
 
-      document.getElementById('hud-p1-name').textContent = p1Name;
-      document.getElementById('hud-p2-name').textContent = p2Name;
-      document.getElementById('p1-panel-label').textContent = p1Name;
-      document.getElementById('p2-panel-label').textContent = p2Name;
-      document.getElementById('p2-ai-badge').classList.toggle('hidden', !isAI);
+      document.getElementById('hud-p1-name').textContent = hudP1Name;
+      document.getElementById('hud-p2-name').textContent = hudP2Name;
+      document.getElementById('p1-panel-label').textContent = panelP1Name;
+      document.getElementById('p2-panel-label').textContent = panelP2Name;
+      const aiBadgeEl = document.getElementById('p2-ai-badge');
+      aiBadgeEl.textContent = 'AI 唯讀';
+      aiBadgeEl.classList.toggle('hidden', !isAI);
       document.getElementById('panel-p2').classList.toggle('is-ai', isAI);
 
       document.getElementById('badge-playmode').textContent = settings.playMode === 'tap' ? '單擊捉錯蟲' : '捉蟲＋選正字';
@@ -3180,15 +3406,15 @@
       }
       if (settings.roster !== '1p' || state.phase !== 'playing' || state.roundAdvancing) return;
 
-      // 全面調降強度，符合國中生閱讀節奏
+      // 調降 AI 強度與反應速度，給予學生更充裕的讀題與作答節奏
       const profile = {
-        easy:   { minMs: 5200, maxMs: 7800, missRate: 0.35 }, // 🐞 瞌睡瓢蟲
-        normal: { minMs: 3600, maxMs: 5600, missRate: 0.22 }, // 🦋 悠哉蝴蝶
-        hard:   { minMs: 2400, maxMs: 3900, missRate: 0.12 }  // 🪰 機靈蜻蜓
-      }[settings.aiLevel] || { minMs: 3600, maxMs: 5600, missRate: 0.22 };
+        easy:   { minMs: 7500, maxMs: 11000, missRate: 0.45 }, // 🐞 瞌睡瓢蟲
+        normal: { minMs: 5500, maxMs: 8500, missRate: 0.32 },  // 🦋 悠哉蝴蝶
+        hard:   { minMs: 3800, maxMs: 5800, missRate: 0.20 }   // 🪰 機靈蜻蜓
+      }[settings.aiLevel] || { minMs: 5500, maxMs: 8500, missRate: 0.32 };
 
-      const modeExtra = settings.playMode === 'pick' ? 800 : 0;
-      const readBuffer = isNewRound ? 1200 : 0;
+      const modeExtra = settings.playMode === 'pick' ? 1500 : 0;
+      const readBuffer = isNewRound ? 2200 : 0;
       const delay = readBuffer + profile.minMs + modeExtra + Math.random() * (profile.maxMs - profile.minMs);
 
       aiTimerId = setTimeout(() => {
@@ -3949,10 +4175,23 @@
         syncVisualFlags();
       };
       const toggleFullscreen = () => {
-        if (!document.fullscreenElement) {
-          document.documentElement.requestFullscreen().catch(() => showToast('⚠️ 此瀏覽器不支援自動全螢幕。'));
+        const fsEl = document.fullscreenElement || document.webkitFullscreenElement;
+        if (!fsEl) {
+          const req = document.documentElement.requestFullscreen || document.documentElement.webkitRequestFullscreen;
+          if (!req) {
+            showToast('⚠️ 此瀏覽器不支援自動全螢幕。');
+            return;
+          }
+          Promise.resolve(req.call(document.documentElement))
+            .then(() => syncVisualFlags())
+            .catch(() => showToast('⚠️ 此瀏覽器不支援自動全螢幕。'));
         } else {
-          document.exitFullscreen().catch(() => { /* 忽略退出全螢幕錯誤 */ });
+          const exit = document.exitFullscreen || document.webkitExitFullscreen;
+          if (exit) {
+            Promise.resolve(exit.call(document))
+              .then(() => syncVisualFlags())
+              .catch(() => { /* 忽略退出全螢幕錯誤 */ });
+          }
         }
       };
 
@@ -3960,6 +4199,7 @@
       document.getElementById('btn-lobby-hc').addEventListener('click', toggleHc);
       document.getElementById('btn-lobby-bgm').addEventListener('click', toggleBgm);
       document.getElementById('btn-lobby-sound').addEventListener('click', toggleSound);
+      document.getElementById('btn-lobby-fs').addEventListener('click', toggleFullscreen);
       document.getElementById('btn-toggle-board').addEventListener('click', toggleBoard);
       document.getElementById('btn-toggle-hc').addEventListener('click', toggleHc);
       document.getElementById('btn-toggle-lite').addEventListener('click', toggleLite);
@@ -3967,6 +4207,8 @@
       document.getElementById('btn-toggle-sound').addEventListener('click', toggleSound);
       document.getElementById('btn-toggle-f2f').addEventListener('click', toggleF2f);
       document.getElementById('btn-toggle-fs').addEventListener('click', toggleFullscreen);
+      document.addEventListener('fullscreenchange', syncVisualFlags);
+      document.addEventListener('webkitfullscreenchange', syncVisualFlags);
 
       // 題庫管理
       const bankModal = document.getElementById('modal-bank');
